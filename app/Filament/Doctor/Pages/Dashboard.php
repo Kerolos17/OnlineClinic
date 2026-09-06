@@ -52,6 +52,37 @@ class Dashboard extends BaseDashboard
         return __('doctor.welcome_message');
     }
 
+    public function getTodayAppointments(): int
+    {
+        $doctor = Auth::user()->doctor;
+        if (! $doctor) {
+            return 0;
+        }
+        return $doctor->slots()->today()->booked()->count();
+    }
+
+    public function getUniquePatients(): int
+    {
+        $doctor = Auth::user()->doctor;
+        if (! $doctor) {
+            return 0;
+        }
+        return $doctor->bookings()->distinct('patient_email')->count('patient_email');
+    }
+
+    public function getMonthlyRevenue(): float
+    {
+        $doctor = Auth::user()->doctor;
+        if (! $doctor) {
+            return 0.0;
+        }
+        return (float) $doctor->bookings()
+            ->whereMonth('appointment_at', now()->month)
+            ->whereYear('appointment_at', now()->year)
+            ->where('status', 'completed')
+            ->sum('amount');
+    }
+
     public function getWidgets(): array
     {
         return [

@@ -331,6 +331,11 @@ class BookingResource extends Resource
                         ->requiresConfirmation()
                         ->modalHeading(__('doctor.confirm_selected_bookings'))
                         ->modalDescription(__('doctor.confirm_selected_description')),
+
+                    Tables\Actions\ExportBulkAction::make('export')
+                        ->label(__('doctor.export'))
+                        ->color('gray')
+                        ->icon('heroicon-o-arrow-down-tray'),
                 ]),
             ])
             ->defaultSort('appointment_at', 'asc');

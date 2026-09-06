@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\AvatarProviders\CustomUiAvatarsProvider;
 use App\Filament\Doctor\Pages\Dashboard;
+use App\Filament\Doctor\Pages\Profile;
 use App\Filament\Doctor\Pages\ZoomSettings;
 use App\Filament\Doctor\Resources\AppointmentResource;
 use App\Filament\Doctor\Resources\BookingResource;
@@ -37,6 +38,7 @@ class DoctorPanelProvider extends PanelProvider
             ->brandName('Doctor Dashboard')
             ->pages([
                 Dashboard::class,
+                Profile::class,
                 ZoomSettings::class,
             ])
             ->resources([

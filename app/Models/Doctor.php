@@ -19,6 +19,8 @@ class Doctor extends Model
         'languages',
         'consultation_price',
         'image',
+        'zoom_settings',
+        'blocked_dates',
         'rating',
         'total_reviews',
         'is_active',
@@ -27,6 +29,8 @@ class Doctor extends Model
     protected $casts = [
         'bio' => 'array',
         'languages' => 'array',
+        'zoom_settings' => 'array',
+        'blocked_dates' => 'array',
         'consultation_price' => 'decimal:2',
         'rating' => 'decimal:2',
         'is_active' => 'boolean',

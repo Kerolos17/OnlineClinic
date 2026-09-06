@@ -91,6 +91,8 @@ return [
     'bulk_deletion_partial_failure'               => 'Deleted :deleted of :total appointments. Errors: :errors',
     'delete'                                      => 'Delete',
     'delete_booked_appointment_warning'           => 'This appointment has a booking. Deleting it will cancel the patient\'s appointment.',
+    'delete_booked_appointment_warning_detailed'  => 'This appointment is booked by :patient (Phone: :phone). Deleting it will cancel their appointment and they will be notified.',
+    'cannot_delete_appointment_24h_protection'    => 'Cannot delete appointment with confirmed booking within 24 hours',
 
     // Zoom Integration
     'zoom_meeting_id'                             => 'Zoom Meeting ID',
@@ -122,6 +124,7 @@ return [
     'zoom_fallback_options'                       => 'Fallback Options',
     'create_manual_meeting'                       => 'Create Manual Meeting',
     'zoom_api_unavailable'                        => 'Zoom API is currently unavailable. Please try again later or create a meeting manually.',
+    'zoom_meeting_will_be_updated'                => 'The existing Zoom meeting will be updated with new appointment details',
 
     // Booking Information
     'booking_information'                         => 'Booking Information',
@@ -247,6 +250,7 @@ return [
         'view_zoom_details' => 'View Zoom Details',
         'add_notes'         => 'Add Notes',
         'copy'              => 'Copy',
+        'export'            => 'Export',
     ],
 
     // ✅ FIX: renamed from 'zoom' to 'zoom_details'
@@ -271,6 +275,7 @@ return [
         'recording_local'          => 'Local Recording',
         'recording_cloud'          => 'Cloud Recording',
         'recording_none'           => 'No Recording',
+        'audio_video'              => 'Audio & Video Settings',
         'mute_participants'        => 'Mute Participants on Entry',
         'mute_participants_help'   => 'Automatically mute patients when they join',
         'video_host'               => 'Host Video',
@@ -390,5 +395,38 @@ return [
             'next_3_months' => 'Next 3 Months',
             'custom'        => 'Custom Range',
         ],
+    ],
+
+    'profile'                                    => [
+        'title'                         => 'My Profile',
+        'description'                   => 'Manage your personal information, profile picture, and password.',
+        'personal_info'                 => 'Personal Information',
+        'password'                      => 'Change Password',
+        'password_help'                 => 'Leave blank to keep your current password.',
+        'current_password'              => 'Current Password',
+        'new_password'                  => 'New Password',
+        'confirm_password'              => 'Confirm New Password',
+        'saved'                         => 'Profile saved successfully',
+        'name_en'                       => 'Name (English)',
+        'name_ar'                       => 'Name (Arabic)',
+        'email'                         => 'Email Address',
+        'phone'                         => 'Phone Number',
+        'specialization'                => 'Specialization',
+        'experience_years'              => 'Years of Experience',
+        'languages'                     => 'Languages Spoken',
+        'consultation_price'            => 'Consultation Price (USD)',
+        'bio_en'                        => 'Bio (English)',
+        'bio_ar'                        => 'Bio (Arabic)',
+        'profile_image'                 => 'Profile Image',
+        'password'                      => 'Password',
+        'current_password'              => 'Current Password',
+        'new_password'                  => 'New Password',
+        'confirm_password'              => 'Confirm Password',
+        'password_help'                 => 'Leave blank to keep your current password.',
+        'saved'                         => 'Profile saved successfully',
+    ],
+
+    'dashboard'                                 => [
+        'empty_state'                  => 'Welcome to your dashboard! Create your first appointment slot to get started.',
     ],
 ];

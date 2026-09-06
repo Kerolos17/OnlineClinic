@@ -7,7 +7,6 @@ use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 
 /**
  * @property-read \Filament\Forms\Form $form
@@ -84,7 +83,7 @@ class ZoomSettings extends Page
                             ->default('none'),
                     ]),
 
-                Forms\Components\Section::make('Audio & Video Settings')
+                Forms\Components\Section::make(__('doctor.zoom_settings.audio_video'))
                     ->schema([
                         Forms\Components\Toggle::make('video_host')
                             ->label(__('doctor.zoom_settings.video_host'))
@@ -128,9 +127,10 @@ class ZoomSettings extends Page
         $data = $this->form->getState();
 
         try {
-            // Save settings to cache for this doctor
-            $cacheKey = 'zoom_settings_doctor_'.Auth::user()->doctor->id;
-            Cache::put($cacheKey, $data, now()->addDays(30));
+            // Save settings to database
+            $doctor = Auth::user()->doctor;
+            $doctor->zoom_settings = $data;
+            $doctor->save();
 
             Notification::make()
                 ->title(__('doctor.zoom_settings.settings_saved'))
@@ -149,9 +149,10 @@ class ZoomSettings extends Page
     {
         $this->form->fill($this->getDefaultSettings());
 
-        // Clear cached settings
-        $cacheKey = 'zoom_settings_doctor_'.Auth::user()->doctor->id;
-        Cache::forget($cacheKey);
+        // Clear saved settings
+        $doctor = Auth::user()->doctor;
+        $doctor->zoom_settings = null;
+        $doctor->save();
 
         Notification::make()
             ->title(__('doctor.zoom_settings.settings_reset'))
@@ -161,9 +162,12 @@ class ZoomSettings extends Page
 
     protected function getDefaultSettings(): array
     {
-        $cacheKey = 'zoom_settings_doctor_'.Auth::user()->doctor->id;
+        $doctor = Auth::user()->doctor;
+        if ($doctor && $doctor->zoom_settings) {
+            return $doctor->zoom_settings;
+        }
 
-        return Cache::get($cacheKey, [
+        return [
             'waiting_room' => true,
             'password_protection' => false,
             'encryption' => true,
@@ -174,7 +178,7 @@ class ZoomSettings extends Page
             'mute_upon_entry' => false,
             'join_before_host' => true,
             'meeting_duration' => 30,
-        ]);
+        ];
     }
 
     protected function getFormActions(): array

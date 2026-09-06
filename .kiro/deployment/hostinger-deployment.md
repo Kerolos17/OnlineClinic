@@ -57,7 +57,7 @@ npm ci && npm run build
 ```bash
 php artisan storage:link
 php artisan migrate --force
-php artisan db:seed --force        # لو عايز بيانات تجريبية (specializations + admin + doctors)
+php artisan db:seed --force 
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
@@ -71,7 +71,7 @@ chown -R $(whoami):www-data storage bootstrap/cache
 
 ## الخطوة 5: مجلد public (الوثيقة الرئيسية)
 
-Laravel يدخل من `public/`. على Shared Hosting نوجه الدومين لمجلد المشروع داخل `public_html`:
+Laravel يدخل من `public/`. على Shared Hosting نوجه الدومين لمجلد المشروع داخل `public_html`: 
 
 - من hPanel → `Domains` → اختر الدومين → `Document Root` = `public_html/onlineclinic/public`
   (أو إن رفعت مباشرة في `public_html` فانقل محتوى `public/` إلى جذر `public_html` وعدّل `index.php` مسار `__DIR__`).

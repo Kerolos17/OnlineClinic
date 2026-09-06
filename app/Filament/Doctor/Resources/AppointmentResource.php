@@ -341,6 +341,11 @@ class AppointmentResource extends Resource
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\ExportBulkAction::make('export')
+                        ->label(__('doctor.export'))
+                        ->color('gray')
+                        ->icon('heroicon-o-arrow-down-tray'),
+
                     Tables\Actions\DeleteBulkAction::make()
                         ->requiresConfirmation()
                         ->modalHeading(__('doctor.delete_appointments'))
