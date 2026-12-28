@@ -6,7 +6,7 @@ A bilingual (English/Arabic) telemedicine platform built with Laravel 12 and Fil
 
 -   🏥 **Doctor Management**: Complete doctor profiles with specializations and availability
 -   📅 **Appointment Booking**: Real-time slot-based booking system
--   💳 **Payment Integration**: Support for Stripe, Paymob, and Cash payments
+-   💳 **Payments (simulated)**: Each booking records a simulated payment in EGP. No real payment gateway is connected yet; the logic is isolated in `PaymentService` so one can be added later
 -   🎥 **Zoom Integration**: Automatic Zoom meeting creation for consultations
 -   📧 **Email Notifications**: Automated booking confirmations and reminders
 -   🌐 **Bilingual Support**: Full English and Arabic support with RTL
