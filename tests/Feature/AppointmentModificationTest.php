@@ -28,22 +28,22 @@ it('can update appointment slot successfully', function () {
 
     // Create a slot
     $slot = Slot::factory()->create([
-        'doctor_id'  => $this->doctor->id,
-        'date'       => now()->addDays(2)->format('Y-m-d'),
+        'doctor_id' => $this->doctor->id,
+        'date' => now()->addDays(2)->format('Y-m-d'),
         'start_time' => '09:00',
-        'end_time'   => '09:30',
-        'type'       => 'clinic',
-        'status'     => 'available',
+        'end_time' => '09:30',
+        'type' => 'clinic',
+        'status' => 'available',
     ]);
 
     $service = app(DoctorSlotService::class);
 
     $updateData = [
-        'date'       => now()->addDays(3)->format('Y-m-d'),
+        'date' => now()->addDays(3)->format('Y-m-d'),
         'start_time' => '10:00',
-        'end_time'   => '10:30',
-        'type'       => 'online',
-        'notes'      => 'Updated appointment',
+        'end_time' => '10:30',
+        'type' => 'online',
+        'notes' => 'Updated appointment',
     ];
 
     $updatedSlot = $service->updateSlot($slot, $updateData);
@@ -62,26 +62,26 @@ it('prevents deletion of appointments within 24 hours with bookings', function (
 
     // Create a slot for tomorrow with a booking
     $slot = Slot::factory()->create([
-        'doctor_id'  => $this->doctor->id,
-        'date'       => now()->addDay()->format('Y-m-d'),
+        'doctor_id' => $this->doctor->id,
+        'date' => now()->addDay()->format('Y-m-d'),
         'start_time' => '09:00',
-        'end_time'   => '09:30',
-        'type'       => 'online',
-        'status'     => 'booked',
+        'end_time' => '09:30',
+        'type' => 'online',
+        'status' => 'booked',
     ]);
 
     // Create a booking for this slot
     $booking = \App\Models\Booking::factory()->create([
-        'slot_id'       => $slot->id,
-        'patient_name'  => 'Test Patient',
+        'slot_id' => $slot->id,
+        'patient_name' => 'Test Patient',
         'patient_email' => 'test@example.com',
         'patient_phone' => '1234567890',
-        'status'        => 'confirmed',
+        'status' => 'confirmed',
     ]);
 
     $service = app(DoctorSlotService::class);
 
-    expect(fn() => $service->deleteSlot($slot))
+    expect(fn () => $service->deleteSlot($slot))
         ->toThrow(\Illuminate\Validation\ValidationException::class);
 });
 
@@ -95,21 +95,21 @@ it('allows deletion of appointments more than 24 hours away', function () {
 
     // Create a slot for next week with a booking
     $slot = Slot::factory()->create([
-        'doctor_id'  => $this->doctor->id,
-        'date'       => now()->addWeek()->format('Y-m-d'),
+        'doctor_id' => $this->doctor->id,
+        'date' => now()->addWeek()->format('Y-m-d'),
         'start_time' => '09:00',
-        'end_time'   => '09:30',
-        'type'       => 'online',
-        'status'     => 'booked',
+        'end_time' => '09:30',
+        'type' => 'online',
+        'status' => 'booked',
     ]);
 
     // Create a booking for this slot
     $booking = \App\Models\Booking::factory()->create([
-        'slot_id'       => $slot->id,
-        'patient_name'  => 'Test Patient',
+        'slot_id' => $slot->id,
+        'patient_name' => 'Test Patient',
         'patient_email' => 'test@example.com',
         'patient_phone' => '1234567890',
-        'status'        => 'confirmed',
+        'status' => 'confirmed',
     ]);
 
     $service = app(DoctorSlotService::class);
@@ -127,12 +127,12 @@ it('can delete available appointments without restrictions', function () {
 
     // Create an available slot
     $slot = Slot::factory()->create([
-        'doctor_id'  => $this->doctor->id,
-        'date'       => now()->addDay()->format('Y-m-d'),
+        'doctor_id' => $this->doctor->id,
+        'date' => now()->addDay()->format('Y-m-d'),
         'start_time' => '09:00',
-        'end_time'   => '09:30',
-        'type'       => 'clinic',
-        'status'     => 'available',
+        'end_time' => '09:30',
+        'type' => 'clinic',
+        'status' => 'available',
     ]);
 
     $service = app(DoctorSlotService::class);

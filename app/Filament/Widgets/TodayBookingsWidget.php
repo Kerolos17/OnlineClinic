@@ -72,7 +72,7 @@ class TodayBookingsWidget extends BaseWidget
                     ->icon('heroicon-o-video-camera')
                     ->url(fn (Booking $record) => $record->zoom_join_url)
                     ->openUrlInNewTab()
-                    ->visible(fn (Booking $record) => !empty($record->zoom_join_url))
+                    ->visible(fn (Booking $record) => ! empty($record->zoom_join_url))
                     ->color('success'),
             ])
             ->emptyStateHeading('No bookings today')

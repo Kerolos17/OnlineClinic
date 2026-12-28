@@ -165,7 +165,7 @@ class Profile extends Page
 
             // Update user fields
             $userData = array_filter($data, fn ($key) => in_array($key, ['name_en', 'name_ar', 'email', 'phone']), ARRAY_FILTER_USE_KEY);
-            if (!empty($userData)) {
+            if (! empty($userData)) {
                 $user->update($userData);
             }
 
@@ -178,8 +178,8 @@ class Profile extends Page
                 'languages',
                 'consultation_price',
             ]), ARRAY_FILTER_USE_KEY);
-            
-            if (!empty($doctorData)) {
+
+            if (! empty($doctorData)) {
                 $doctor->update($doctorData);
             }
 
@@ -193,7 +193,7 @@ class Profile extends Page
             }
 
             // Handle password update
-            if (!empty($data['password'])) {
+            if (! empty($data['password'])) {
                 $user->update(['password' => $data['password']]);
             }
 

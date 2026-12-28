@@ -28,7 +28,7 @@ class SlotObserver
         // Note: Using individual keys instead of tags for database/file cache compatibility
         Cache::forget("api.doctor.{$slot->doctor_id}.dates.*");
         Cache::forget("api.doctor.{$slot->doctor_id}.slots.*");
-        
+
         // If using Redis, you can use tags instead:
         // Cache::tags(["slots:doctor:{$slot->doctor_id}"])->flush();
     }

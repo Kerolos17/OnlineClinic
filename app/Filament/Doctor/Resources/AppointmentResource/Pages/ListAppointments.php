@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Doctor\Resources\AppointmentResource\Pages;
 
 use App\Filament\Doctor\Resources\AppointmentResource;

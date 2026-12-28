@@ -1,4 +1,5 @@
 <?php
+
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -29,12 +30,12 @@ class SpecializationFactory extends Factory
         $specialization = fake()->randomElement($specializations);
 
         return [
-            'name_en'        => $specialization['en'],
-            'name_ar'        => $specialization['ar'],
+            'name_en' => $specialization['en'],
+            'name_ar' => $specialization['ar'],
             'description_en' => fake()->sentence(10),
             'description_ar' => fake()->sentence(10),
-            'icon'           => $specialization['icon'],
-            'is_active'      => true,
+            'icon' => $specialization['icon'],
+            'is_active' => true,
         ];
     }
 
@@ -43,7 +44,7 @@ class SpecializationFactory extends Factory
      */
     public function inactive(): static
     {
-        return $this->state(fn(array $attributes) => [
+        return $this->state(fn (array $attributes) => [
             'is_active' => false,
         ]);
     }

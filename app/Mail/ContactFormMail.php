@@ -28,7 +28,7 @@ class ContactFormMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Contact Form Submission Wellclinic - ' . $this->contactData['subject'],
+            subject: 'New Contact Form Submission Wellclinic - '.$this->contactData['subject'],
         );
     }
 

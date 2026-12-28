@@ -31,10 +31,10 @@ class DoctorObserver
         // Clear doctor-specific cache
         // Note: Using individual keys instead of tags for database/file cache compatibility
         Cache::forget("api.doctor.{$doctor->id}");
-        Cache::forget("api.doctors.*");
+        Cache::forget('api.doctors.*');
         Cache::forget("api.doctor.{$doctor->id}.dates.*");
         Cache::forget("api.doctor.{$doctor->id}.slots.*");
-        
+
         // If using Redis, you can use tags instead:
         // Cache::tags(['doctors', "doctor:{$doctor->id}"])->flush();
     }

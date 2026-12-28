@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -23,6 +24,7 @@ class EnsureDoctorRole
 
         if (! $user->isDoctor() || ! $user->doctor) {
             Auth::logout();
+
             return redirect()->route('filament.doctor.auth.login')
                 ->withErrors(['email' => __('doctor.access_denied')]);
         }

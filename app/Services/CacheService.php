@@ -42,8 +42,8 @@ class CacheService
      */
     public static function getDoctors($specializationId = null)
     {
-        $cacheKey = $specializationId 
-            ? "doctors.specialization.{$specializationId}" 
+        $cacheKey = $specializationId
+            ? "doctors.specialization.{$specializationId}"
             : 'doctors.all';
 
         return Cache::remember($cacheKey, self::CACHE_DURATION, function () use ($specializationId) {
@@ -70,7 +70,7 @@ class CacheService
                 'specialization',
                 'approvedReviews' => function ($query) {
                     $query->latest()->limit(10);
-                }
+                },
             ])->findOrFail($id);
         });
     }
@@ -81,7 +81,7 @@ class CacheService
     public static function getDoctorSlots($doctorId, $date)
     {
         $cacheKey = "doctor.{$doctorId}.slots.{$date}";
-        
+
         // Cache for shorter duration (15 minutes) as slots change frequently
         return Cache::remember($cacheKey, 900, function () use ($doctorId, $date) {
             return \App\Models\Slot::forDoctor($doctorId)
@@ -99,15 +99,15 @@ class CacheService
     {
         if ($doctorId) {
             Cache::forget("doctor.{$doctorId}");
-            Cache::forget("doctors.specialization.*");
-            
+            Cache::forget('doctors.specialization.*');
+
             // Clear slots cache for this doctor
             for ($i = 0; $i < 30; $i++) {
                 $date = now()->addDays($i)->format('Y-m-d');
                 Cache::forget("doctor.{$doctorId}.slots.{$date}");
             }
         }
-        
+
         Cache::forget('doctors.all');
     }
 
@@ -120,7 +120,7 @@ class CacheService
             Cache::forget("specialization.{$specializationId}");
             Cache::forget("doctors.specialization.{$specializationId}");
         }
-        
+
         Cache::forget('specializations.active');
     }
 

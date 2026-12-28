@@ -37,8 +37,8 @@ class CreateZoomMeeting implements ShouldQueue
             // إنشاء اجتماع Zoom
             $meeting = $zoom->createMeeting(
                 userId: 'me',
-                topic: 'Consultation with Dr. ' . ($this->booking->doctor->name['en'] ?? 'Doctor') . 
-                        ' - ' . $this->booking->patient_name,
+                topic: 'Consultation with Dr. '.($this->booking->doctor->name['en'] ?? 'Doctor').
+                        ' - '.$this->booking->patient_name,
                 startTime: $this->booking->appointment_at->toIso8601String(),
                 duration: 45
             );
@@ -52,16 +52,15 @@ class CreateZoomMeeting implements ShouldQueue
             ]);
 
             // إرسال الإيميلات للطرفين (المريض والطبيب)
-Mail::to($this->booking->patient_email)->queue(
-    new BookingReminderMail($this->booking, 'patient')
-);
-Mail::to($this->booking->doctor->user->email)->queue(
-    new BookingReminderMail($this->booking, 'doctor')
-);
-
+            Mail::to($this->booking->patient_email)->queue(
+                new BookingReminderMail($this->booking, 'patient')
+            );
+            Mail::to($this->booking->doctor->user->email)->queue(
+                new BookingReminderMail($this->booking, 'doctor')
+            );
 
             // تسجيل العملية في اللوج
-            \Log::info('✅ Zoom meeting created successfully for booking ' . $this->booking->id, [
+            \Log::info('✅ Zoom meeting created successfully for booking '.$this->booking->id, [
                 'meeting_id' => $meeting['id'] ?? null,
                 'join_url' => $meeting['join_url'] ?? null,
                 'start_url' => $meeting['start_url'] ?? null,
@@ -69,7 +68,7 @@ Mail::to($this->booking->doctor->user->email)->queue(
 
         } catch (\Throwable $e) {
             // تسجيل أي أخطاء
-            \Log::error('❌ Failed to create Zoom meeting for booking ' . $this->booking->id . ': ' . $e->getMessage());
+            \Log::error('❌ Failed to create Zoom meeting for booking '.$this->booking->id.': '.$e->getMessage());
             report($e);
         }
     }

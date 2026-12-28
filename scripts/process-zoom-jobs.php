@@ -26,23 +26,23 @@ $bookingsWithoutZoom = DB::table('bookings')
     ->where('status', 'confirmed')
     ->get();
 
-echo "\nBookings without Zoom meetings: " . $bookingsWithoutZoom->count() . "\n";
+echo "\nBookings without Zoom meetings: ".$bookingsWithoutZoom->count()."\n";
 
 if ($bookingsWithoutZoom->count() > 0) {
     echo "\nCreating Zoom meetings for existing bookings...\n";
-    
+
     foreach ($bookingsWithoutZoom as $bookingData) {
         $booking = App\Models\Booking::find($bookingData->id);
-        
+
         try {
             echo "Processing booking #{$booking->id}...\n";
             App\Jobs\CreateZoomMeeting::dispatch($booking);
             echo "  ✅ Job dispatched\n";
         } catch (\Exception $e) {
-            echo "  ❌ Error: " . $e->getMessage() . "\n";
+            echo '  ❌ Error: '.$e->getMessage()."\n";
         }
     }
-    
+
     echo "\nNow processing the dispatched jobs...\n";
     Artisan::call('queue:work', [
         '--stop-when-empty' => true,

@@ -199,7 +199,7 @@ class DoctorSlotService
             }
         }
 
-return DB::transaction(function () use ($slot) {
+        return DB::transaction(function () use ($slot) {
             if ($slot->hasZoomMeeting()) {
                 $this->deleteZoomMeetingForSlot($slot);
             }
@@ -211,9 +211,9 @@ return DB::transaction(function () use ($slot) {
             }
 
             Log::info('Slot deleted', [
-                'slot_id'     => $slot->id,
-                'doctor_id'   => $slot->doctor_id,
-                'had_zoom'    => $slot->hasZoomMeeting(),
+                'slot_id' => $slot->id,
+                'doctor_id' => $slot->doctor_id,
+                'had_zoom' => $slot->hasZoomMeeting(),
                 'had_booking' => $slot->booking !== null,
             ]);
 

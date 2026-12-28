@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Doctor;
-use App\Models\Specialization;
-use App\Models\Slot;
 use App\Services\CacheService;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -23,7 +21,7 @@ class DoctorController extends Controller
             if ($search) {
                 $query->whereHas('user', function ($q) use ($search) {
                     $q->where('name_en', 'like', "%{$search}%")
-                      ->orWhere('name_ar', 'like', "%{$search}%");
+                        ->orWhere('name_ar', 'like', "%{$search}%");
                 });
             }
 
@@ -51,30 +49,30 @@ class DoctorController extends Controller
         }
 
         $allSpecializations = CacheService::getSpecializations();
-        
+
         return view('doctors.index', compact('doctors', 'allSpecializations'));
     }
-    
+
     public function show($id)
     {
         // Use cached doctor data
         $doctor = CacheService::getDoctor($id);
-        
+
         return view('doctors.show', compact('doctor'));
     }
-    
+
     public function getSlots(Request $request, $doctorId)
     {
         $date = $request->input('date', now()->format('Y-m-d'));
-        
+
         // Validate date
         $request->validate([
             'date' => 'nullable|date|after_or_equal:today',
         ]);
-        
+
         // Use cached slots
         $slots = CacheService::getDoctorSlots($doctorId, $date);
-        
+
         return response()->json([
             'slots' => $slots,
             'date' => $date,
