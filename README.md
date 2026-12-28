@@ -14,15 +14,13 @@ A bilingual (English/Arabic) telemedicine platform built with Laravel 12 and Fil
 
 ## Requirements
 
--   PHP 8.2+
+-   PHP 8.3+
 -   MySQL/MariaDB
 -   Composer
 -   Node.js & npm
 -   Zoom Account (for video consultations)
 
 ## Quick Start
-
-📖 **New to the project?** Check out the [Quick Start Guide](QUICK_START.md) for a simplified setup process.
 
 ### 1. Installation
 
@@ -121,7 +119,7 @@ stdout_logfile=/path/to/wellclinic/storage/logs/worker.log
 If you need to manually process pending Zoom meetings:
 
 ```bash
-php process-pending-zoom.php
+php scripts/process-zoom-jobs.php
 ```
 
 ## Scheduled Tasks
@@ -152,8 +150,7 @@ Create an admin user:
 
 ```bash
 php artisan tinker
->>> $user = \App\Models\User::create(['name' => 'Admin', 'email' => 'admin@example.com', 'password' => bcrypt('password')]);
->>> $user->assignRole('admin');
+>>> \App\Models\User::create(['name_en' => 'Admin', 'name_ar' => 'مدير', 'email' => 'admin@example.com', 'password' => 'password', 'role' => 'admin']);
 ```
 
 ## Testing
@@ -170,45 +167,39 @@ Format code using Laravel Pint:
 ./vendor/bin/pint
 ```
 
-## System Health Check
+## Zoom Health Check
 
-Run a quick health check to verify everything is configured correctly:
+Check the Zoom setup:
 
 ```bash
-php check-system-health.php
+php scripts/verify-zoom-fix.php
 ```
 
-This will check:
+This checks:
 
--   Database connection
+-   Zoom API configuration and connection
 -   Queue configuration
--   Zoom API configuration
--   Mail configuration
--   Pending bookings status
+-   Bookings and their Zoom meetings
 
 ## Troubleshooting
 
 ### Zoom meetings not being created?
 
-1. Run health check: `php check-system-health.php`
-2. Check if queue worker is running: `composer dev`
+1. Run the health check: `php scripts/verify-zoom-fix.php`
+2. Check that the queue worker is running: `composer dev`
 3. Check failed jobs: `php artisan queue:failed`
-4. Manually process pending bookings: `php process-pending-zoom.php`
-5. See detailed guide: [ZOOM_FIX_GUIDE.md](ZOOM_FIX_GUIDE.md)
+4. Manually process pending bookings: `php scripts/process-zoom-jobs.php`
 
 ### Emails not being sent?
 
 1. Verify mail configuration in `.env`
-2. Check if queue worker is running
-3. Test email: `php test-emails.php`
+2. Check that the queue worker is running
+3. Send test emails: `php artisan email:test you@example.com`
 
 ## Documentation
 
--   [Zoom System Flow](ZOOM_SYSTEM_FLOW.md)
--   [Zoom Fix Guide](ZOOM_FIX_GUIDE.md)
--   [Email Setup](EMAIL_SETUP.md)
--   [Booking Resource Fix](BOOKING_RESOURCE_FIX.md)
--   [Notifications (English Only)](NOTIFICATIONS_ENGLISH_ONLY.md)
+-   [Zoom scripts](scripts/README.md) (Arabic)
+-   [Redis Setup](REDIS_SETUP.md) (Arabic)
 
 ## Technology Stack
 
