@@ -9,6 +9,9 @@ use Filament\Pages\Page;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * @property Form $form
+ */
 class Profile extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-user-circle';

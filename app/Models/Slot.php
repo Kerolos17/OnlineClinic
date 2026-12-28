@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+/**
+ * @property string $start_time H:i
+ * @property string $end_time H:i
+ */
 class Slot extends Model
 {
     use HasFactory;
@@ -28,6 +33,19 @@ class Slot extends Model
         'date' => 'date',
         'type' => 'string',
     ];
+
+    /**
+     * MySQL returns TIME columns as H:i:s; the app works with H:i.
+     */
+    protected function startTime(): Attribute
+    {
+        return Attribute::get(fn (?string $value) => $value === null ? null : substr($value, 0, 5));
+    }
+
+    protected function endTime(): Attribute
+    {
+        return Attribute::get(fn (?string $value) => $value === null ? null : substr($value, 0, 5));
+    }
 
     /** @return BelongsTo<Doctor, $this> */
     public function doctor(): BelongsTo
