@@ -9,7 +9,7 @@ use Livewire\Livewire;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    $this->user   = User::factory()->create(['role' => 'doctor']);
+    $this->user = User::factory()->create(['role' => 'doctor']);
     $this->doctor = Doctor::factory()->create(['user_id' => $this->user->id]);
     $this->actingAs($this->user);
 });
@@ -46,7 +46,7 @@ it('can toggle mobile view', function () {
 
 it('can navigate months', function () {
     $currentMonth = now()->month;
-    $currentYear  = now()->year;
+    $currentYear = now()->year;
 
     Livewire::test(CalendarWidget::class)
         ->call('nextMonth')
@@ -67,7 +67,7 @@ it('can clear date range filters', function () {
 });
 
 it('provides correct month options', function () {
-    $widget = new CalendarWidget();
+    $widget = new CalendarWidget;
     $months = $widget->getMonthOptions();
 
     expect($months)->toHaveCount(12)
@@ -76,7 +76,7 @@ it('provides correct month options', function () {
 });
 
 it('provides correct date range presets', function () {
-    $widget  = new CalendarWidget();
+    $widget = new CalendarWidget;
     $presets = $widget->getDateRangePresets();
 
     expect($presets)->toHaveKey('current_month')

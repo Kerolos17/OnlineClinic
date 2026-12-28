@@ -6,9 +6,9 @@ use Illuminate\Foundation\Configuration\Middleware;
 
 $app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__ . '/../routes/web.php',
-        api: __DIR__ . '/../routes/api.php',
-        commands: __DIR__ . '/../routes/console.php',
+        web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
+        commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
@@ -22,6 +22,6 @@ $app = Application::configure(basePath: dirname(__DIR__))
 
 // Translation files live in resources/lang to avoid a physical `lang/`
 // directory in the web root conflicting with the /lang/{lang} route.
-$app->useLangPath(dirname(__DIR__) . '/resources/lang');
+$app->useLangPath(dirname(__DIR__).'/resources/lang');
 
 return $app;

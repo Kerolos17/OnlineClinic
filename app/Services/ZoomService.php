@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use Illuminate\Support\Facades\Cache;
@@ -21,8 +22,8 @@ class ZoomService
     {
         return Cache::remember('zoom_access_token', 3500, function () {
             $response = Http::withHeaders([
-                'Authorization' => 'Basic ' . base64_encode(
-                    config('services.zoom.client_id') . ':' . config('services.zoom.client_secret')
+                'Authorization' => 'Basic '.base64_encode(
+                    config('services.zoom.client_id').':'.config('services.zoom.client_secret')
                 ),
             ])->asForm()->post('https://zoom.us/oauth/token', [
                 'grant_type' => 'account_credentials',
@@ -32,9 +33,9 @@ class ZoomService
             if ($response->failed()) {
                 Log::error('Failed to get Zoom access token', [
                     'status' => $response->status(),
-                    'body'   => $response->body(),
+                    'body' => $response->body(),
                 ]);
-                throw new \Exception('Failed to get Zoom access token: ' . $response->body());
+                throw new \Exception('Failed to get Zoom access token: '.$response->body());
             }
 
             return $response->json('access_token');
@@ -52,34 +53,34 @@ class ZoomService
         $userId = 'me';
 
         $response = Http::withToken($token)
-            ->post($this->baseUrl . "/users/{$userId}/meetings", [
-                'topic'      => $topic,
-                'type'       => 2, // Scheduled meeting
+            ->post($this->baseUrl."/users/{$userId}/meetings", [
+                'topic' => $topic,
+                'type' => 2, // Scheduled meeting
                 'start_time' => $startTime,
-                'duration'   => $duration,
-                'timezone'   => 'Africa/Cairo',
-                'settings'   => [
+                'duration' => $duration,
+                'timezone' => 'Africa/Cairo',
+                'settings' => [
                     'join_before_host' => true,
-                    'approval_type'    => 0,
-                    'audio'            => 'both',
-                    'waiting_room'     => false,
+                    'approval_type' => 0,
+                    'audio' => 'both',
+                    'waiting_room' => false,
                 ],
             ]);
 
         if ($response->failed()) {
             Log::error('Zoom meeting creation failed', [
-                'status'     => $response->status(),
-                'body'       => $response->body(),
-                'topic'      => $topic,
+                'status' => $response->status(),
+                'body' => $response->body(),
+                'topic' => $topic,
                 'start_time' => $startTime,
             ]);
-            throw new \Exception('Zoom meeting creation failed: ' . $response->body());
+            throw new \Exception('Zoom meeting creation failed: '.$response->body());
         }
 
         // ✅ Log meeting info for debugging
         Log::info('Zoom meeting created successfully', [
-            'user'     => $userId,
-            'topic'    => $topic,
+            'user' => $userId,
+            'topic' => $topic,
             'response' => $response->json(),
         ]);
 
@@ -97,53 +98,53 @@ class ZoomService
         $doctorSettings = $this->getDoctorZoomSettings($slot?->doctor_id);
 
         $meetingData = [
-            'topic'      => $topic,
-            'type'       => 2, // Scheduled meeting
+            'topic' => $topic,
+            'type' => 2, // Scheduled meeting
             'start_time' => $startTime,
-            'duration'   => $duration,
-            'timezone'   => 'Africa/Cairo',
-            'settings'   => array_merge([
-                'join_before_host'               => true,
-                'approval_type'                  => 0, // Automatically approve
-                'audio'                          => 'both',
-                'video'                          => true,
-                'waiting_room'                   => true, // Enable waiting room for appointments
-                'mute_upon_entry'                => false,
-                'allow_multiple_devices'         => true,
-                'encryption_type'                => 'enhanced_encryption',
-                'auto_recording'                 => 'none',
+            'duration' => $duration,
+            'timezone' => 'Africa/Cairo',
+            'settings' => array_merge([
+                'join_before_host' => true,
+                'approval_type' => 0, // Automatically approve
+                'audio' => 'both',
+                'video' => true,
+                'waiting_room' => true, // Enable waiting room for appointments
+                'mute_upon_entry' => false,
+                'allow_multiple_devices' => true,
+                'encryption_type' => 'enhanced_encryption',
+                'auto_recording' => 'none',
                 'registrants_email_notification' => false,
             ], $doctorSettings),
         ];
 
         // Add appointment-specific settings
         if ($slot) {
-            $meetingData['agenda']                        = "Medical consultation appointment";
+            $meetingData['agenda'] = 'Medical consultation appointment';
             $meetingData['settings']['alternative_hosts'] = $doctorEmail;
         }
 
         $response = Http::withToken($token)
-            ->post($this->baseUrl . "/users/me/meetings", $meetingData);
+            ->post($this->baseUrl.'/users/me/meetings', $meetingData);
 
         if ($response->failed()) {
             Log::error('Zoom appointment meeting creation failed', [
-                'status'       => $response->status(),
-                'body'         => $response->body(),
+                'status' => $response->status(),
+                'body' => $response->body(),
                 'doctor_email' => $doctorEmail,
-                'topic'        => $topic,
-                'start_time'   => $startTime,
-                'slot_id'      => $slot?->id,
+                'topic' => $topic,
+                'start_time' => $startTime,
+                'slot_id' => $slot?->id,
             ]);
-            throw new \Exception('Zoom appointment meeting creation failed: ' . $response->body());
+            throw new \Exception('Zoom appointment meeting creation failed: '.$response->body());
         }
 
         $meetingData = $response->json();
 
         Log::info('Zoom appointment meeting created successfully', [
-            'meeting_id'       => $meetingData['id'],
-            'doctor_email'     => $doctorEmail,
-            'topic'            => $topic,
-            'slot_id'          => $slot?->id,
+            'meeting_id' => $meetingData['id'],
+            'doctor_email' => $doctorEmail,
+            'topic' => $topic,
+            'slot_id' => $slot?->id,
             'settings_applied' => $doctorSettings,
         ]);
 
@@ -159,7 +160,7 @@ class ZoomService
             return [];
         }
 
-        $cacheKey = 'zoom_settings_doctor_' . $doctorId;
+        $cacheKey = 'zoom_settings_doctor_'.$doctorId;
         $settings = \Cache::get($cacheKey, []);
 
         // Convert UI settings to Zoom API format
@@ -212,29 +213,29 @@ class ZoomService
         $token = $this->getAccessToken();
 
         $updateData = [
-            'topic'      => $topic,
+            'topic' => $topic,
             'start_time' => $startTime,
-            'duration'   => $duration,
-            'timezone'   => 'Africa/Cairo',
+            'duration' => $duration,
+            'timezone' => 'Africa/Cairo',
         ];
 
         $response = Http::withToken($token)
-            ->patch($this->baseUrl . "/meetings/{$meetingId}", $updateData);
+            ->patch($this->baseUrl."/meetings/{$meetingId}", $updateData);
 
         if ($response->failed()) {
             Log::error('Zoom meeting update failed', [
-                'status'     => $response->status(),
-                'body'       => $response->body(),
+                'status' => $response->status(),
+                'body' => $response->body(),
                 'meeting_id' => $meetingId,
-                'topic'      => $topic,
+                'topic' => $topic,
                 'start_time' => $startTime,
             ]);
-            throw new \Exception('Zoom meeting update failed: ' . $response->body());
+            throw new \Exception('Zoom meeting update failed: '.$response->body());
         }
 
         Log::info('Zoom meeting updated successfully', [
             'meeting_id' => $meetingId,
-            'topic'      => $topic,
+            'topic' => $topic,
         ]);
 
         return $response->json();
@@ -248,15 +249,15 @@ class ZoomService
         $token = $this->getAccessToken();
 
         $response = Http::withToken($token)
-            ->delete($this->baseUrl . "/meetings/{$meetingId}");
+            ->delete($this->baseUrl."/meetings/{$meetingId}");
 
         if ($response->failed()) {
             Log::error('Zoom meeting deletion failed', [
-                'status'     => $response->status(),
-                'body'       => $response->body(),
+                'status' => $response->status(),
+                'body' => $response->body(),
                 'meeting_id' => $meetingId,
             ]);
-            throw new \Exception('Zoom meeting deletion failed: ' . $response->body());
+            throw new \Exception('Zoom meeting deletion failed: '.$response->body());
         }
 
         Log::info('Zoom meeting deleted successfully', [
@@ -274,15 +275,15 @@ class ZoomService
         $token = $this->getAccessToken();
 
         $response = Http::withToken($token)
-            ->get($this->baseUrl . "/meetings/{$meetingId}");
+            ->get($this->baseUrl."/meetings/{$meetingId}");
 
         if ($response->failed()) {
             Log::error('Failed to get Zoom meeting details', [
-                'status'     => $response->status(),
-                'body'       => $response->body(),
+                'status' => $response->status(),
+                'body' => $response->body(),
                 'meeting_id' => $meetingId,
             ]);
-            throw new \Exception('Failed to get Zoom meeting details: ' . $response->body());
+            throw new \Exception('Failed to get Zoom meeting details: '.$response->body());
         }
 
         return $response->json();
@@ -297,15 +298,15 @@ class ZoomService
 
         // Merge with default appointment settings
         $defaultSettings = [
-            'join_before_host'               => true,
-            'approval_type'                  => 0,
-            'audio'                          => 'both',
-            'video'                          => true,
-            'waiting_room'                   => true,
-            'mute_upon_entry'                => false,
-            'allow_multiple_devices'         => true,
-            'encryption_type'                => 'enhanced_encryption',
-            'auto_recording'                 => 'none',
+            'join_before_host' => true,
+            'approval_type' => 0,
+            'audio' => 'both',
+            'video' => true,
+            'waiting_room' => true,
+            'mute_upon_entry' => false,
+            'allow_multiple_devices' => true,
+            'encryption_type' => 'enhanced_encryption',
+            'auto_recording' => 'none',
             'registrants_email_notification' => false,
         ];
 
@@ -314,21 +315,21 @@ class ZoomService
         ];
 
         $response = Http::withToken($token)
-            ->patch($this->baseUrl . "/meetings/{$meetingId}", $updateData);
+            ->patch($this->baseUrl."/meetings/{$meetingId}", $updateData);
 
         if ($response->failed()) {
             Log::error('Zoom meeting settings update failed', [
-                'status'     => $response->status(),
-                'body'       => $response->body(),
+                'status' => $response->status(),
+                'body' => $response->body(),
                 'meeting_id' => $meetingId,
-                'settings'   => $settings,
+                'settings' => $settings,
             ]);
-            throw new \Exception('Zoom meeting settings update failed: ' . $response->body());
+            throw new \Exception('Zoom meeting settings update failed: '.$response->body());
         }
 
         Log::info('Zoom meeting settings updated successfully', [
             'meeting_id' => $meetingId,
-            'settings'   => $settings,
+            'settings' => $settings,
         ]);
 
         return $response->json();
@@ -343,17 +344,17 @@ class ZoomService
             $meeting = $this->getMeeting($meetingId);
 
             return [
-                'exists'     => true,
-                'status'     => $meeting['status'] ?? 'unknown',
+                'exists' => true,
+                'status' => $meeting['status'] ?? 'unknown',
                 'start_time' => $meeting['start_time'] ?? null,
-                'join_url'   => $meeting['join_url'] ?? null,
-                'start_url'  => $meeting['start_url'] ?? null,
+                'join_url' => $meeting['join_url'] ?? null,
+                'start_url' => $meeting['start_url'] ?? null,
             ];
         } catch (\Exception $e) {
             return [
                 'exists' => false,
                 'status' => 'not_found',
-                'error'  => $e->getMessage(),
+                'error' => $e->getMessage(),
             ];
         }
     }
@@ -364,13 +365,13 @@ class ZoomService
     public function createBulkMeetings(array $slots): array
     {
         $results = [];
-        $errors  = [];
+        $errors = [];
 
         foreach ($slots as $slot) {
             try {
-                $topic     = "Consultation with Dr. {$slot->doctor->user->name}";
-                $startTime = $slot->date->format('Y-m-d') . 'T' . $slot->start_time . ':00';
-                $duration  = (int) \Carbon\Carbon::parse($slot->end_time)->diffInMinutes(\Carbon\Carbon::parse($slot->start_time));
+                $topic = "Consultation with Dr. {$slot->doctor->user->name}";
+                $startTime = $slot->date->format('Y-m-d').'T'.$slot->start_time.':00';
+                $duration = (int) \Carbon\Carbon::parse($slot->end_time)->diffInMinutes(\Carbon\Carbon::parse($slot->start_time));
 
                 $meeting = $this->createMeetingForAppointment(
                     $slot->doctor->user->email,
@@ -381,33 +382,33 @@ class ZoomService
                 );
 
                 $results[] = [
-                    'slot_id'    => $slot->id,
+                    'slot_id' => $slot->id,
                     'meeting_id' => $meeting['id'],
-                    'join_url'   => $meeting['join_url'],
-                    'start_url'  => $meeting['start_url'],
-                    'success'    => true,
+                    'join_url' => $meeting['join_url'],
+                    'start_url' => $meeting['start_url'],
+                    'success' => true,
                 ];
 
             } catch (\Exception $e) {
                 $errors[] = [
                     'slot_id' => $slot->id,
-                    'error'   => $e->getMessage(),
+                    'error' => $e->getMessage(),
                     'success' => false,
                 ];
 
                 Log::error('Bulk meeting creation failed for slot', [
                     'slot_id' => $slot->id,
-                    'error'   => $e->getMessage(),
+                    'error' => $e->getMessage(),
                 ]);
             }
         }
 
         return [
-            'successful'      => $results,
-            'failed'          => $errors,
+            'successful' => $results,
+            'failed' => $errors,
             'total_processed' => count($slots),
-            'success_count'   => count($results),
-            'error_count'     => count($errors),
+            'success_count' => count($results),
+            'error_count' => count($errors),
         ];
     }
 }

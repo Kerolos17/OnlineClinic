@@ -30,7 +30,7 @@ class SpecializationObserver
 
         // Clear specializations cache
         Cache::forget('api.specializations');
-        
+
         // If using Redis, you can use tags instead:
         // Cache::tags(['specializations'])->flush();
     }

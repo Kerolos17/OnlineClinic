@@ -1,4 +1,5 @@
 <?php
+
 namespace Database\Factories;
 
 use App\Models\Doctor;
@@ -20,19 +21,19 @@ class SlotFactory extends Factory
     public function definition(): array
     {
         $startTime = $this->faker->time('H:i:s', '18:00:00');
-        $endTime   = date('H:i:s', strtotime($startTime) + 1800); // 30 minutes later
+        $endTime = date('H:i:s', strtotime($startTime) + 1800); // 30 minutes later
 
         return [
-            'doctor_id'       => Doctor::factory(),
-            'date'            => $this->faker->dateTimeBetween('now', '+3 months')->format('Y-m-d'),
-            'start_time'      => $startTime,
-            'end_time'        => $endTime,
-            'status'          => $this->faker->randomElement(['available', 'booked', 'blocked']),
-            'type'            => $this->faker->randomElement(['online', 'clinic']),
-            'notes'           => $this->faker->optional()->sentence(),
+            'doctor_id' => Doctor::factory(),
+            'date' => $this->faker->dateTimeBetween('now', '+3 months')->format('Y-m-d'),
+            'start_time' => $startTime,
+            'end_time' => $endTime,
+            'status' => $this->faker->randomElement(['available', 'booked', 'blocked']),
+            'type' => $this->faker->randomElement(['online', 'clinic']),
+            'notes' => $this->faker->optional()->sentence(),
             'zoom_meeting_id' => $this->faker->optional()->numerify('###########'),
-            'zoom_join_url'   => $this->faker->optional()->url(),
-            'zoom_start_url'  => $this->faker->optional()->url(),
+            'zoom_join_url' => $this->faker->optional()->url(),
+            'zoom_start_url' => $this->faker->optional()->url(),
         ];
     }
 
@@ -41,7 +42,7 @@ class SlotFactory extends Factory
      */
     public function available(): static
     {
-        return $this->state(fn(array $attributes) => [
+        return $this->state(fn (array $attributes) => [
             'status' => 'available',
         ]);
     }
@@ -51,7 +52,7 @@ class SlotFactory extends Factory
      */
     public function booked(): static
     {
-        return $this->state(fn(array $attributes) => [
+        return $this->state(fn (array $attributes) => [
             'status' => 'booked',
         ]);
     }
@@ -61,12 +62,12 @@ class SlotFactory extends Factory
      */
     public function online(): static
     {
-        return $this->state(fn(array $attributes) => [
-            'type'            => 'online',
+        return $this->state(fn (array $attributes) => [
+            'type' => 'online',
             'zoom_meeting_id' => $this->faker->numerify('###########'),
-            'zoom_join_url'   => $this->faker->url(),
-            'zoom_start_url'  => $this->faker->url(),
-            'notes'           => null,
+            'zoom_join_url' => $this->faker->url(),
+            'zoom_start_url' => $this->faker->url(),
+            'notes' => null,
         ]);
     }
 
@@ -75,12 +76,12 @@ class SlotFactory extends Factory
      */
     public function clinic(): static
     {
-        return $this->state(fn(array $attributes) => [
-            'type'            => 'clinic',
+        return $this->state(fn (array $attributes) => [
+            'type' => 'clinic',
             'zoom_meeting_id' => null,
-            'zoom_join_url'   => null,
-            'zoom_start_url'  => null,
-            'notes'           => $this->faker->optional()->sentence(),
+            'zoom_join_url' => null,
+            'zoom_start_url' => null,
+            'notes' => $this->faker->optional()->sentence(),
         ]);
     }
 
@@ -89,7 +90,7 @@ class SlotFactory extends Factory
      */
     public function future(): static
     {
-        return $this->state(fn(array $attributes) => [
+        return $this->state(fn (array $attributes) => [
             'date' => $this->faker->dateTimeBetween('tomorrow', '+3 months')->format('Y-m-d'),
         ]);
     }
@@ -99,7 +100,7 @@ class SlotFactory extends Factory
      */
     public function today(): static
     {
-        return $this->state(fn(array $attributes) => [
+        return $this->state(fn (array $attributes) => [
             'date' => now()->format('Y-m-d'),
         ]);
     }
@@ -109,7 +110,7 @@ class SlotFactory extends Factory
      */
     public function past(): static
     {
-        return $this->state(fn(array $attributes) => [
+        return $this->state(fn (array $attributes) => [
             'date' => $this->faker->dateTimeBetween('-1 month', 'yesterday')->format('Y-m-d'),
         ]);
     }

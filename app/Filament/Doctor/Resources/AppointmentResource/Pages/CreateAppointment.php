@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Doctor\Resources\AppointmentResource\Pages;
 
 use App\Filament\Doctor\Resources\AppointmentResource;
@@ -31,19 +32,19 @@ class CreateAppointment extends CreateRecord
     protected function handleRecordCreation(array $data): Model
     {
         $doctorSlotService = app(DoctorSlotService::class);
-        $doctor            = Auth::user()->doctor;
+        $doctor = Auth::user()->doctor;
 
         try {
             // Check if this is bulk creation
             if ($data['create_bulk'] ?? false) {
                 $bulkData = [
-                    'type'           => $data['type'],
-                    'start_date'     => $data['date'],
-                    'end_date'       => $data['end_date'],
-                    'start_time'     => $data['start_time'],
-                    'end_time'       => $data['end_time'],
+                    'type' => $data['type'],
+                    'start_date' => $data['date'],
+                    'end_date' => $data['end_date'],
+                    'start_time' => $data['start_time'],
+                    'end_time' => $data['end_time'],
                     'recurring_days' => $data['recurring_days'] ?? [],
-                    'notes'          => $data['notes'] ?? null,
+                    'notes' => $data['notes'] ?? null,
                 ];
 
                 $slots = $doctorSlotService->createBulkSlots($doctor, $bulkData);

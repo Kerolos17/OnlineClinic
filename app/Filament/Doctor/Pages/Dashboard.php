@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Doctor\Pages;
 
 use App\Filament\Doctor\Widgets\DoctorStatsWidget;
@@ -33,7 +34,7 @@ class Dashboard extends BaseDashboard
     public function getGreeting(): string
     {
         $doctor = Auth::user()->doctor;
-        $hour   = now()->hour;
+        $hour = now()->hour;
 
         if ($hour < 12) {
             $greeting = __('doctor.good_morning');
@@ -44,7 +45,7 @@ class Dashboard extends BaseDashboard
         }
 
         // ✅ FIX 1: شيل 'Dr. ' من هنا لأن getDisplayName() بترجعه
-        return $greeting . ', ' . $doctor->user->getDisplayName();
+        return $greeting.', '.$doctor->user->getDisplayName();
     }
 
     public function getWelcomeMessage(): string
@@ -58,6 +59,7 @@ class Dashboard extends BaseDashboard
         if (! $doctor) {
             return 0;
         }
+
         return $doctor->slots()->today()->booked()->count();
     }
 
@@ -67,6 +69,7 @@ class Dashboard extends BaseDashboard
         if (! $doctor) {
             return 0;
         }
+
         return $doctor->bookings()->distinct('patient_email')->count('patient_email');
     }
 
@@ -76,6 +79,7 @@ class Dashboard extends BaseDashboard
         if (! $doctor) {
             return 0.0;
         }
+
         return (float) $doctor->bookings()
             ->whereMonth('appointment_at', now()->month)
             ->whereYear('appointment_at', now()->year)

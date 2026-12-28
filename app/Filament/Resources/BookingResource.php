@@ -48,13 +48,14 @@ class BookingResource extends Resource
                                 ->orderBy('date')
                                 ->orderBy('start_time');
                         }
+
                         return $query->where('status', 'available');
                     })
                     ->getOptionLabelFromRecordUsing(fn ($record) => $record->date->format('Y-m-d').' | '.$record->start_time.' - '.$record->end_time)
                     ->searchable()
                     ->preload()
                     ->required()
-                    ->disabled(fn ($get) => !$get('doctor_id'))
+                    ->disabled(fn ($get) => ! $get('doctor_id'))
                     ->helperText('Select a doctor first'),
                 Forms\Components\Section::make('Patient Information')
                     ->schema([

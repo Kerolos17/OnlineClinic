@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Doctor\Widgets;
 
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
@@ -22,16 +23,16 @@ class DoctorStatsWidget extends BaseWidget
             ->count();
 
         // Weekly appointments (current week)
-        $weekStart          = now()->startOfWeek();
-        $weekEnd            = now()->endOfWeek();
+        $weekStart = now()->startOfWeek();
+        $weekEnd = now()->endOfWeek();
         $weeklyAppointments = $doctor->slots()
             ->betweenDates($weekStart->toDateString(), $weekEnd->toDateString())
             ->booked()
             ->count();
 
         // Monthly appointments (current month)
-        $monthStart          = now()->startOfMonth();
-        $monthEnd            = now()->endOfMonth();
+        $monthStart = now()->startOfMonth();
+        $monthEnd = now()->endOfMonth();
         $monthlyAppointments = $doctor->slots()
             ->betweenDates($monthStart->toDateString(), $monthEnd->toDateString())
             ->booked()
@@ -73,7 +74,7 @@ class DoctorStatsWidget extends BaseWidget
                 ->descriptionIcon('heroicon-m-users')
                 ->color('warning'),
 
-            Stat::make(__('doctor.stats.monthly_revenue'), '$' . number_format($monthlyRevenue, 2))
+            Stat::make(__('doctor.stats.monthly_revenue'), '$'.number_format($monthlyRevenue, 2))
                 ->description(__('doctor.stats.revenue_this_month'))
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color('success'),

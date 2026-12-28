@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Doctor\Resources\BookingResource\Pages;
 
 use App\Filament\Doctor\Resources\BookingResource;
@@ -30,7 +31,7 @@ class EditBooking extends EditRecord
     {
         // Only allow updating status and doctor_notes
         return [
-            'status'       => $data['status'],
+            'status' => $data['status'],
             'doctor_notes' => $data['doctor_notes'] ?? null,
         ];
     }

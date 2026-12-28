@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Doctor\Widgets;
 
 use App\Models\Slot;
@@ -29,8 +30,8 @@ class ZoomStatusWidget extends BaseWidget
             ->get();
 
         $totalOnlineAppointments = $upcomingOnlineSlots->count();
-        $meetingsReady           = $upcomingOnlineSlots->filter(fn($slot) => $slot->hasZoomMeeting())->count();
-        $meetingsMissing         = $totalOnlineAppointments - $meetingsReady;
+        $meetingsReady = $upcomingOnlineSlots->filter(fn ($slot) => $slot->hasZoomMeeting())->count();
+        $meetingsMissing = $totalOnlineAppointments - $meetingsReady;
 
         // Check Zoom API status
         $zoomApiStatus = $this->checkZoomApiStatus();
@@ -72,16 +73,16 @@ class ZoomStatusWidget extends BaseWidget
 
                 // Try to get access token to test API connectivity
                 $reflection = new \ReflectionClass($zoomService);
-                $method     = $reflection->getMethod('getAccessToken');
+                $method = $reflection->getMethod('getAccessToken');
                 $method->setAccessible(true);
                 $token = $method->invoke($zoomService);
 
                 if ($token) {
                     return [
-                        'status'  => 'Connected',
+                        'status' => 'Connected',
                         'message' => 'Zoom API is operational',
-                        'icon'    => 'heroicon-o-check-circle',
-                        'color'   => 'success',
+                        'icon' => 'heroicon-o-check-circle',
+                        'color' => 'success',
                     ];
                 }
 
@@ -91,18 +92,18 @@ class ZoomStatusWidget extends BaseWidget
                 ]);
 
                 return [
-                    'status'  => 'Error',
+                    'status' => 'Error',
                     'message' => 'Zoom API connection failed',
-                    'icon'    => 'heroicon-o-x-circle',
-                    'color'   => 'danger',
+                    'icon' => 'heroicon-o-x-circle',
+                    'color' => 'danger',
                 ];
             }
 
             return [
-                'status'  => 'Unknown',
+                'status' => 'Unknown',
                 'message' => 'Unable to check Zoom API status',
-                'icon'    => 'heroicon-o-question-mark-circle',
-                'color'   => 'warning',
+                'icon' => 'heroicon-o-question-mark-circle',
+                'color' => 'warning',
             ];
         });
     }

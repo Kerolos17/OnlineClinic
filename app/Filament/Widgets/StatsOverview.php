@@ -14,7 +14,7 @@ class StatsOverview extends BaseWidget
                 ->description('Scheduled for today')
                 ->descriptionIcon('heroicon-m-calendar-days')
                 ->color('info'),
-                // ->chart([7, 3, 4, 5, 6, 3, 5, 3]),
+            // ->chart([7, 3, 4, 5, 6, 3, 5, 3]),
             Stat::make('Total Bookings', \App\Models\Booking::count())
                 ->description('All time bookings')
                 ->descriptionIcon('heroicon-m-calendar')
