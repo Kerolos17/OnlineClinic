@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+/**
+ * @property string $start_time H:i
+ * @property string $end_time H:i
+ */
 class Slot extends Model
 {
     use HasFactory;
