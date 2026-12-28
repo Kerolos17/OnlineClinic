@@ -133,7 +133,7 @@ class DoctorSlotService
             if ($oldDate !== $updateData['date']) {
                 $changes['date'] = ['from' => $oldDate, 'to' => $updateData['date']];
             }
-            if ($oldStartTime !== $updateData['start_time'] || $oldEndTime !== $updateData['end_time']) {
+            if ($oldStartTime !== substr($updateData['start_time'], 0, 5) || $oldEndTime !== substr($updateData['end_time'], 0, 5)) {
                 $changes['time'] = [
                     'from' => $oldStartTime.' - '.$oldEndTime,
                     'to' => $updateData['start_time'].' - '.$updateData['end_time'],

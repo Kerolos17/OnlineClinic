@@ -216,7 +216,7 @@
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:64px;height:64px;margin:0 auto 1rem;opacity:0.5;color:var(--dash-label-color);">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
         </svg>
-        <p>{{ __('doctor.dashboard.empty_state') }}</p>
+        <p>{{ __('doctor.dashboard_messages.empty_state') }}</p>
         <a href="{{ route('filament.doctor.resources.appointments.create') }}" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:0.875rem;">
             <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
             {{ __('doctor.create_appointment') }}

@@ -426,7 +426,7 @@ return [
         'saved'                         => 'Profile saved successfully',
     ],
 
-    'dashboard'                                 => [
+    'dashboard_messages'                                 => [
         'empty_state'                  => 'Welcome to your dashboard! Create your first appointment slot to get started.',
     ],
 ];
